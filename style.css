@@ -1,0 +1,245 @@
+:root {
+  --bg: #0a0a0a;
+  --card: #141414;
+  --accent: #d4af37;
+  --text: #eaeaea;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  width: 100%;
+  padding: 1.2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+.logo {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+}
+
+.navbar a {
+  margin-left: 1.5rem;
+  color: #aaa;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: white;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  background: url("https://picsum.photos/1600/900") center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), #0a0a0a);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: #bbb;
+  margin-bottom: 2rem;
+}
+
+.hero-buttons button {
+  padding: 0.8rem 2rem;
+  margin: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary {
+  background: var(--accent);
+  color: black;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid #888;
+  color: white;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+}
+
+.ghost:hover {
+  border-color: white;
+}
+
+/* Sections */
+.section {
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.dark {
+  background: #111;
+}
+
+h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: var(--card);
+  padding: 1.5rem;
+  width: 240px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card .img {
+  height: 140px;
+  background: #222;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+/* Events */
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.event {
+  padding: 1rem;
+  background: #1a1a1a;
+  border-radius: 8px;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.gallery div {
+  height: 120px;
+  background: #222;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.gallery div:hover {
+  transform: scale(1.05);
+}
+
+/* About */
+.about-box {
+  max-width: 600px;
+  margin: auto;
+}
+
+/* Location */
+.location {
+  line-height: 2;
+}
+
+.open-dot {
+  height: 10px;
+  width: 10px;
+  background: #00ff88;
+  display: inline-block;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* Contact */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 350px;
+  margin: auto;
+}
+
+.contact-form input,
+.contact-form button {
+  margin: 0.5rem 0;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 6px;
+}
+
+.contact-form input {
+  background: #1a1a1a;
+  color: white;
+}
+
+.contact-form button {
+  background: var(--accent);
+  cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  background: black;
+  color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
