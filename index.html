@@ -7,18 +7,45 @@
   <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/x-icon" href="./favicon-16.ico" />
+
 </head>
 <body>
 
+  
+
 <header class="navbar">
-  <div class="logo">Tuccio</div>
-  <nav>
+  <div class="flex-row">
+    <div class="mobile-menu-button">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="4" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <line x1="4" y1="18" x2="20" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="logo">Tuccio</div>
+  </div>
+  <nav class="desktop-menu">
     <a href="#menu">Menu</a>
     <a href="#events">Eventi</a>
     <a href="#gallery">Galleria</a>
     <a href="#contact">Contatti</a>
   </nav>
 </header>
+
+<div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+<nav class="mobile-side-menu" id="mobile-side-menu">
+  <button class="close-mobile-menu" id="close-mobile-menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </button>
+  <a href="#menu">Menu</a>
+  <a href="#events">Eventi</a>
+  <a href="#gallery">Galleria</a>
+  <a href="#contact">Contatti</a>
+</nav>
 
 <section class="hero">
   <div class="overlay"></div>
@@ -92,15 +119,45 @@ Un bar accogliente dove musica, design e convivialità si incontrano. Dalla tavo
   <form class="contact-form">
     <input type="text" placeholder="Nome" />
     <input type="text" placeholder="Numero di telefono" />
-    <input type="date" />
+    <div class="input-group">
+      <span class="input-label">Seleziona la data</span>
+      <input type="date" />
+    </div>
     <input type="number" placeholder="Numero Ospiti" />
     <button>Richiedi</button>
   </form>
 </section>
-
 <footer class="footer">
   <p>© 2026 Tuccio Bar P.IVA 12345678</p>
 </footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuButton = document.querySelector('.mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-side-menu');
+    const overlay = document.getElementById('mobile-menu-overlay');
+    const closeBtn = document.getElementById('close-mobile-menu');
+    const menuLinks = document.querySelectorAll('.mobile-side-menu a');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      overlay.classList.add('open');
+    }
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+
+    mobileMenuButton.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+    overlay.addEventListener('click', closeMenu);
+
+    menuLinks.forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+  });
+</script>
 
 </body>
 </html>
